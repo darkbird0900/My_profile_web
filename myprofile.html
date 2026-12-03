@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+    <!-- Tối ưu SEO cơ bản & Thiết lập Viewport -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nguyễn Đình Khuyên (KhuyenAI) - IT mạnh nhất thế giới. Giúp doanh nghiệp tăng trưởng qua thiết kế sản phẩm tinh gọn và lan tỏa các tính năng siêu việt của công nghệ.">
+    <meta name="keywords" content="Nguyễn Đình Khuyên, KhuyenAI, IT mạnh nhất thế giới, Thiết kế UI/UX, Phát triển Web, Giải pháp AI, Product Design, Bento Grid Portfolio">
+    <meta name="author" content="Nguyễn Đình Khuyên - KhuyenAI">
+    
+    <!-- Open Graph / Chia sẻ mạng xã hội -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="KhuyenAI | Nguyễn Đình Khuyên - Thiết kế Sản phẩm Tinh gọn & Giải pháp AI">
+    <meta property="og:description" content="Giúp doanh nghiệp tăng trưởng qua thiết kế sản phẩm tinh gọn. Lan tỏa đến mọi người các tính năng siêu việt của công nghệ.">
+    <meta property="og:site_name" content="KhuyenAI Portfolio">
+    
+    <title>KhuyenAI — Nguyễn Đình Khuyên | Thiết Kế Sản Phẩm Tinh Gọn & Công Nghệ AI</title>
+
+    <!-- Tải Google Fonts: Plus Jakarta Sans, Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Tải Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Cấu hình Tailwind CSS tùy chỉnh bảng màu & Font chữ -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"Space Grotesk"', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#EFF6FF',
+                            100: '#DBEAFE',
+                            400: '#60A5FA',
+                            500: '#3B82F6', // Màu nhấn chủ đạo Xanh dương
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                        },
+                        surface: {
+                            light: '#FAFAFA',      // Nền Light Mode trắng ngà
+                            lightCard: '#FFFFFF',  // Thẻ Bento Light Mode
+                            dark: '#0F172A',       // Nền Dark Mode đen nhám Slate 900
+                            darkCard: '#1E293B',   // Thẻ Bento Dark Mode Slate 800
+                        },
+                        ink: {
+                            primary: '#1E293B',    // Chữ chính Light Mode xám đậm
+                            secondary: '#475569',  // Chữ phụ Light Mode
+                        }
+                    },
+                    boxShadow: {
+                        'bento-light': '0 4px 24px -2px rgba(15, 23, 42, 0.05), 0 1px 3px 0 rgba(15, 23, 42, 0.03)',
+                        'bento-dark': '0 4px 30px -2px rgba(0, 0, 0, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.06)',
+                        'glow': '0 0 40px -10px rgba(59, 130, 246, 0.45)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS cho Micro-interactions, Scrollbar & Reveal Animations -->
+    <style>
+        /* Tinh chỉnh cuộn trang & thanh cuộn */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(59, 130, 246, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(59, 130, 246, 0.65);
+        }
+
+        /* Lưới nền công nghệ tinh tế */
+        .bg-tech-grid {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(59, 130, 246, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+        }
+        .dark .bg-tech-grid {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        }
+
+        /* Hiệu ứng thẻ Bento mượt mà */
+        .bento-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
+                        border-color 0.35s ease, 
+                        box-shadow 0.35s ease,
+                        background-color 0.35s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Hiệu ứng xuất hiện khi cuộn trang (Reveal on Scroll) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), 
+                        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modal backdrop transition */
+        .modal-backdrop {
+            transition: opacity 0.25s ease;
+        }
+        .modal-panel {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+    </style>
+</head>
+<body class="bg-surface-light text-ink-primary dark:bg-surface-dark dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
+
+    <!-- Ánh sáng trang trí nền (Ambient Glow) -->
+    <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+        <div class="absolute -top-40 -right-32 w-[520px] h-[520px] rounded-full bg-brand-500/10 dark:bg-brand-500/15 blur-[120px]"></div>
+        <div class="absolute top-1/2 -left-40 w-[440px] h-[440px] rounded-full bg-indigo-500/10 dark:bg-brand-600/10 blur-[120px]"></div>
+        <div class="absolute inset-0 bg-tech-grid [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_85%)]"></div>
+    </div>
+
+    <!-- =====================================================================
+         SECTION 1: THANH ĐIỀU HƯỚNG (NAVBAR)
+    ====================================================================== -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-slate-200/70 dark:border-slate-800/80 bg-surface-light/80 dark:bg-surface-dark/80 backdrop-blur-xl">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between" aria-label="Điều hướng chính">
+            
+            <!-- Logo / Thương hiệu KhuyenAI bên trái -->
+            <a href="#top" class="group flex items-center gap-3 focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-lg shadow-brand-500/25 group-hover:scale-105 transition-transform duration-300">
+                    <!-- SVG Logo cách điệu chữ K + AI Spark -->
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 4v16" />
+                        <path d="M18 4L9 12l9 8" />
+                        <circle cx="19" cy="4" r="1.5" fill="currentColor" stroke="none" />
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-extrabold text-xl tracking-tight text-ink-primary dark:text-white flex items-center gap-1">
+                        Khuyen<span class="text-brand-500">AI</span>
+                    </span>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 hidden sm:block">
+                        Nguyễn Đình Khuyên
+                    </span>
+                </div>
+            </a>
+
+            <!-- Các liên kết điều hướng Desktop & Nút hành động bên phải -->
+            <div class="hidden md:flex items-center gap-7 lg:gap-9">
+                <a href="#about" class="text-sm font-medium text-slate-600 hover:text-brand-500 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Giới thiệu</a>
+                <a href="#projects" class="text-sm font-medium text-slate-600 hover:text-brand-500 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Dự án</a>
+                <a href="#services" class="text-sm font-medium text-slate-600 hover:text-brand-500 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Kỹ năng</a>
+                <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-brand-500 dark:text-slate-300 dark:hover:text-brand-400 transition-colors">Liên hệ</a>
+            </div>
+
+            <!-- Bộ điều khiển Theme (Dark/Light) & Nút CTA nổi bật -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <!-- Nút chuyển đổi Dark / Light Mode -->
+                <button id="theme-toggle" type="button" aria-label="Chuyển đổi giao diện Sáng / Tối" 
+                    class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:border-brand-500 dark:hover:border-brand-500 hover:text-brand-500 dark:hover:text-brand-400 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-500/40">
+                    <!-- Icon Mặt trời (Hiển thị khi ở Dark Mode để chuyển sang Light Mode) -->
+                    <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <!-- Icon Mặt trăng (Hiển thị khi ở Light Mode để chuyển sang Dark Mode) -->
+                    <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+
+                <!-- Nút CTA nổi bật -->
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 active:scale-[0.98] text-white font-semibold text-sm shadow-lg shadow-brand-500/25 transition-all duration-200">
+                    <span>Hợp tác ngay</span>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+
+                <!-- Nút mở Menu Mobile -->
+                <button id="mobile-menu-btn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false"
+                    class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:border-brand-500 transition-colors">
+                    <svg id="menu-open-icon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="menu-close-icon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Menu thả xuống trên thiết bị di động (Mobile Menu) -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200/80 dark:border-slate-800 bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-xl px-4 pt-4 pb-6 space-y-2">
+            <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-500 transition-colors">Giới thiệu</a>
+            <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-500 transition-colors">Dự án tiêu biểu</a>
+            <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-500 transition-colors">Dịch vụ & Kỹ năng</a>
+            <a href="#testimonials" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-500 transition-colors">Đánh giá</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-500 transition-colors">Liên hệ</a>
+            <div class="pt-2">
+                <a href="#contact" class="mobile-nav-link flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-semibold text-base shadow-lg shadow-brand-500/25 transition-all">
+                    <span>Hợp tác ngay</span>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="top" class="pt-24 sm:pt-28">
+        <!-- =====================================================================
+             SECTION 2: HERO SECTION
+        ====================================================================== -->
+        <section class="relative py-12 sm:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Cột nội dung bên trái (7/12) -->
+                <div class="lg:col-span-7 space-y-7 text-center lg:text-left reveal">
+                    <!-- Badge danh hiệu nổi bật -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-brand-500/30 bg-brand-500/10 dark:bg-brand-500/15 text-brand-600 dark:text-brand-400 text-xs sm:text-sm font-mono font-bold tracking-wide shadow-sm">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-500"></span>
+                        </span>
+                        <span>NGUYỄN ĐÌNH KHUYÊN • IT MẠNH NHẤT THẾ GIỚI</span>
+                    </div>
+
+                    <!-- Tiêu đề chính H1 kết hợp Slogan cốt lõi -->
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.15] tracking-tight text-ink-primary dark:text-white">
+                        Giúp doanh nghiệp tăng trưởng qua 
+                        <span class="bg-gradient-to-r from-brand-500 via-blue-400 to-indigo-500 bg-clip-text text-transparent">
+                            thiết kế sản phẩm tinh gọn.
+                        </span>
+                    </h1>
+
+                    <!-- Đoạn mô tả truyền cảm hứng & mục tiêu lan tỏa công nghệ -->
+                    <p class="text-base sm:text-lg lg:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Xin chào, tôi là <strong class="font-semibold text-ink-primary dark:text-white">Nguyễn Đình Khuyên</strong> — người sáng lập <strong class="text-brand-500 font-semibold">KhuyenAI</strong>. Với tư duy kỹ thuật đột phá và thẩm mỹ tối giản, tôi kiến tạo những sản phẩm số hiệu suất cao nhằm <span class="underline decoration-brand-500/50 decoration-2 underline-offset-4">lan tỏa đến mọi người các tính năng siêu việt của công nghệ</span>.
+                    </p>
+
+                    <!-- 2 Nút hành động chính (CTAs) -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-brand-500 hover:bg-brand-600 active:scale-[0.98] text-white font-semibold text-base shadow-xl shadow-brand-500/25 transition-all duration-200">
+                            <span>Xem dự án</span>
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                            </svg>
+                        </a>
+                        <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 hover:border-brand-500 dark:hover:border-brand-500 text-ink-primary dark:text-white font-semibold text-base transition-all duration-200">
+                            <span>Liên hệ ngay</span>
+                            <svg class="w-5 h-5 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Chỉ số niềm tin nhanh dưới CTA -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-slate-500 dark:text-slate-400">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>Kiến trúc sản phẩm tinh gọn</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                            <span>Tích hợp AI thế hệ mới</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột thị giác hiện đại bên phải (5/12): Khung chân dung / Minh họa AI Bento Card -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Vòng sáng nền phía sau -->
+                        <div class="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-brand-500/30 via-indigo-500/20 to-sky-400/30 blur-2xl opacity-75"></div>
+                        
+                        <!-- Thẻ hiển thị chính -->
+                        <div class="relative rounded-[2rem] border border-slate-200/90 dark:border-slate-700/80 bg-surface-lightCard dark:bg-surface-darkCard p-5 sm:p-6 shadow-bento-light dark:shadow-bento-dark overflow-hidden">
+                            
+                            <!-- Header giả lập cửa sổ công nghệ -->
+                            <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100 dark:border-slate-700/70">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                                </div>
+                                <span class="text-xs font-mono text-slate-400 dark:text-slate-400">khuyenai.core // v2026.9</span>
+                            </div>
+
+                            <!-- Khung hình minh họa chân dung công nghệ sắc nét (SVG + Visual Layer) -->
+                            <div class="relative rounded-2xl overflow-hidden bg-gradient-to-b from-slate-900 via-slate-800 to-slate-950 aspect-[4/4] flex items-center justify-center border border-slate-700/60 group">
+                                <!-- Hiệu ứng lưới radar AI bên trong -->
+                                <div class="absolute inset-0 opacity-30 bg-[radial-gradient(#3B82F6_1px,transparent_1px)] [background-size:18px_18px]"></div>
+                                <div class="absolute w-64 h-64 rounded-full border border-brand-500/30 animate-pulse-slow"></div>
+                                <div class="absolute w-44 h-44 rounded-full border border-sky-400/40"></div>
+
+                                <!-- Minh họa nhân vật Founder KhuyenAI phong cách Tech Minimalist Vector -->
+                                <svg class="relative z-10 w-64 h-64 sm:w-72 sm:h-72 transition-transform duration-500 group-hover:scale-105" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="suitGrad" x1="60" y1="200" x2="260" y2="320" gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#1E293B"/>
+                                            <stop offset="1" stop-color="#0F172A"/>
+                                        </linearGradient>
+                                        <linearGradient id="accentGlow" x1="90" y1="60" x2="230" y2="220" gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#60A5FA"/>
+                                            <stop offset="1" stop-color="#3B82F6"/>
+                                        </linearGradient>
+                                        <linearGradient id="skinTone" x1="120" y1="80" x2="200" y2="180" gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#FDE68A" stop-opacity="0.95"/>
+                                            <stop offset="1" stop-color="#F59E0B" stop-opacity="0.75"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Hào quang công nghệ sau đầu -->
+                                    <circle cx="160" cy="135" r="78" fill="url(#accentGlow)" fill-opacity="0.16"/>
+                                    <circle cx="160" cy="135" r="64" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="6 6"/>
+                                    
+                                    <!-- Vai & Áo khoác Tech Blazer tối giản -->
+                                    <path d="M68 295C68 242 106 212 160 212C214 212 252 242 252 295V320H68V295Z" fill="url(#suitGrad)" stroke="#3B82F6" stroke-width="1.5"/>
+                                    <!-- Áo cổ lọ bên trong -->
+                                    <path d="M132 212L160 245L188 212H132Z" fill="#3B82F6" fill-opacity="0.25"/>
+                                    <rect x="142" y="192" width="36" height="28" rx="10" fill="#E2E8F0"/>
+                                    
+                                    <!-- Khuôn mặt hiện đại -->
+                                    <rect x="118" y="84" width="84" height="106" rx="42" fill="#F8FAFC"/>
+                                    <!-- Tóc hiện đại -->
+                                    <path d="M114 124C112 86 134 66 164 66C194 66 208 86 206 122C202 102 190 92 162 92C136 92 122 102 114 124Z" fill="#0F172A"/>
+                                    <!-- Kính công nghệ AR viền xanh dương -->
+                                    <rect x="125" y="122" width="30" height="18" rx="6" fill="#0F172A" fill-opacity="0.85" stroke="#3B82F6" stroke-width="2.5"/>
+                                    <rect x="165" y="122" width="30" height="18" rx="6" fill="#0F172A" fill-opacity="0.85" stroke="#3B82F6" stroke-width="2.5"/>
+                                    <line x1="155" y1="130" x2="165" y2="130" stroke="#3B82F6" stroke-width="2.5"/>
+                                    <!-- Ánh phản chiếu trên kính -->
+                                    <line x1="131" y1="127" x2="141" y2="135" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/>
+                                    <line x1="171" y1="127" x2="181" y2="135" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/>
+                                    <!-- Nụ cười tự tin -->
+                                    <path d="M148 162C154 167 166 167 172 162" stroke="#1E293B" stroke-width="2.8" stroke-linecap="round"/>
+                                    
+                                    <!-- Biểu tượng chip AI nổi góc phải -->
+                                    <rect x="224" y="64" width="44" height="44" rx="12" fill="#1E293B" stroke="#3B82F6" stroke-width="1.5"/>
+                                    <text x="246" y="91" text-anchor="middle" fill="#60A5FA" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14">AI</text>
+                                </svg>
+
+                                <!-- Thẻ trạng thái nổi góc dưới trái -->
+                                <div class="absolute bottom-3.5 left-3.5 right-3.5 p-3.5 rounded-xl bg-slate-900/85 backdrop-blur-md border border-slate-700/80 flex items-center justify-between">
+                                    <div>
+                                        <p class="text-xs text-slate-400">Trạng thái hệ thống</p>
+                                        <p class="text-sm font-semibold text-white flex items-center gap-1.5">
+                                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                            Sẵn sàng bứt phá dự án mới
+                                        </p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-lg bg-brand-500/20 text-brand-400 font-mono text-xs font-bold">
+                                        100% FOCUS
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Thanh thông số nhanh dưới ảnh -->
+                            <div class="grid grid-cols-3 gap-3 pt-4 mt-4 border-t border-slate-100 dark:border-slate-700/70 text-center">
+                                <div>
+                                    <p class="font-display font-bold text-lg text-ink-primary dark:text-white">Lean UX</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Tinh gọn tối đa</p>
+                                </div>
+                                <div class="border-x border-slate-100 dark:border-slate-700/70">
+                                    <p class="font-display font-bold text-lg text-brand-500">AI-First</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Tự động hóa</p>
+                                </div>
+                                <div>
+                                    <p class="font-display font-bold text-lg text-ink-primary dark:text-white">99.9%</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Hiệu suất tải</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 3: VỀ TÔI (ABOUT ME - BENTO GRID)
+        ====================================================================== -->
+        <section id="about" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Tiêu đề Section -->
+            <div class="max-w-3xl mb-12 reveal">
+                <span class="inline-block text-xs font-mono font-bold uppercase tracking-widest text-brand-500 mb-3">
+                    01 // VỀ TÔI & SỨ MỆNH
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-ink-primary dark:text-white tracking-tight">
+                    Đơn giản hóa công nghệ phức tạp thành <span class="text-brand-500">động lực tăng trưởng</span>.
+                </h2>
+            </div>
+
+            <!-- Bố cục Bento Grid hiện đại -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
+                
+                <!-- Thẻ Bento 1: Câu chuyện cá nhân (7 cột) -->
+                <article class="md:col-span-7 bento-card rounded-3xl p-7 sm:p-8 bg-surface-lightCard dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-800 shadow-bento-light dark:shadow-bento-dark flex flex-col justify-between reveal">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-ink-primary dark:text-white">
+                            Câu chuyện của Nguyễn Đình Khuyên
+                        </h3>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Được cộng đồng ưu ái gọi với danh hiệu <strong class="text-ink-primary dark:text-white">"IT mạnh nhất thế giới"</strong>, tôi không chỉ viết những dòng code chạy nhanh — tôi giải quyết bài toán kinh doanh bằng tư duy thiết kế tinh gọn (Lean Product Design).
+                        </p>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Tại <strong class="text-brand-500">KhuyenAI</strong>, mỗi giao diện đều được chắt lọc để loại bỏ sự rườm rà, kết hợp sức mạnh của Trí tuệ nhân tạo giúp doanh nghiệp vận hành thông minh hơn, chuyển đổi khách hàng cao hơn và bứt phá doanh thu bền vững.
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100 dark:border-slate-700/70 flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Product Strategy</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Minimalist UI/UX</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Full-Stack Engineering</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-brand-500/10 text-brand-500 font-semibold">AI Automation</span>
+                    </div>
+                </article>
+
+                <!-- Thẻ Bento 2: Sứ mệnh lan tỏa công nghệ (5 cột - Nổi bật màu xanh dương) -->
+                <article class="md:col-span-5 bento-card rounded-3xl p-7 sm:p-8 bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-xl shadow-brand-500/20 flex flex-col justify-between relative overflow-hidden reveal">
+                    <div class="absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+                    <div class="space-y-4 relative z-10">
+                        <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <span class="inline-block text-xs font-mono uppercase tracking-wider text-blue-100">Tầm nhìn KhuyenAI</span>
+                        <h3 class="font-display font-bold text-2xl leading-snug">
+                            Lan tỏa đến mọi người các tính năng siêu việt của công nghệ
+                        </h3>
+                        <p class="text-blue-100 leading-relaxed text-sm sm:text-base">
+                            Công nghệ đỉnh cao không nên nằm trong phòng thí nghiệm. Sứ mệnh của tôi là biến AI và các nền tảng số hiện đại trở nên trực quan, dễ tiếp cận và mang lại giá trị thực tiễn cho mọi người dùng.
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-white/20 flex items-center justify-between relative z-10">
+                        <span class="text-sm font-medium text-blue-50">Triết lý thiết kế: Less is More</span>
+                        <span class="font-mono font-bold text-sm px-3 py-1 rounded-lg bg-white/15">2026 →</span>
+                    </div>
+                </article>
+
+                <!-- 4 Thẻ Bento Chỉ số ấn tượng (Mỗi thẻ 3 cột) -->
+                <div class="md:col-span-3 bento-card rounded-3xl p-6 sm:p-7 bg-surface-lightCard dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-800 shadow-bento-light dark:shadow-bento-dark reveal">
+                    <p class="font-display font-extrabold text-4xl sm:text-5xl text-brand-500 mb-2">3+</p>
+                    <h4 class="font-display font-bold text-base text-ink-primary dark:text-white">Năm kinh nghiệm</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Thực chiến thiết kế & xây dựng hệ thống số.</p>
+                </div>
+
+                <div class="md:col-span-3 bento-card rounded-3xl p-6 sm:p-7 bg-surface-lightCard dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-800 shadow-bento-light dark:shadow-bento-dark reveal">
+                    <p class="font-display font-extrabold text-4xl sm:text-5xl text-ink-primary dark:text-white mb-2">20+</p>
+                    <h4 class="font-display font-bold text-base text-ink-primary dark:text-white">Dự án hoàn thành</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Từ SaaS, AI Agent đến nền tảng thương mại.</p>
+                </div>
+
+                <div class="md:col-span-3 bento-card rounded-3xl p-6 sm:p-7 bg-surface-lightCard dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-800 shadow-bento-light dark:shadow-bento-dark reveal">
+                    <p class="font-display font-extrabold text-4xl sm:text-5xl text-brand-500 mb-2">99%</p>
+                    <h4 class="font-display font-bold text-base text-ink-primary dark:text-white">Khách hàng hài lòng</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Đúng tiến độ, tối ưu tỷ lệ chuyển đổi thực tế.</p>
+                </div>
+
+                <div class="md:col-span-3 bento-card rounded-3xl p-6 sm:p-7 bg-surface-lightCard dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-800 shadow-bento-light dark:shadow-bento-dark reveal">
+                    <p class="font-display font-extrabold text-4xl sm:text-5xl text-ink-primary dark:text-white mb-2">10x</p>
+                    <h4 class="font-display font-bold text-base text-ink-primary dark:text-white">Tốc độ tối ưu</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Tự động hóa quy trình nhờ ứng dụng AI thông minh.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 4: DỰ ÁN TIÊU BIỂU (PORTFOLIO)
+        ====================================================================== -->
+        <section id="projects" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Section -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+                <div class="max-w-2xl">
+                    <span class="inline-block text-xs font-mono font-bold uppercase tracking-widest text-brand-500 mb-3">
+                        02 // DỰ ÁN TIÊU BIỂU
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-ink-primary dark:text-white tracking-tight">
+                        Sản phẩm tinh gọn tạo nên <span class="text-brand-500">bước nhảy vọt</span>.
+                    </h2>
+                </div>
+                <p class="text-slate-600 dark:text-slate-400 max-w-md text-sm sm:text-base">
+                    Khám phá những giải pháp công nghệ và thiết kế UI/UX được KhuyenAI chế tác tỉ mỉ để tối đa hóa trải nghiệm người dùng.
+                </p>
+            </div>
+
+            <!-- Lưới 4 Dự án tiêu biểu (Grid 2x2 trên Desktop) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                
+                <!-- DỰ ÁN 1 -->
+                <article class="bento-card group rounded-3xl overflow-hidden bg-surface-lightCard dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-800 shadow-bento-light dark:shadow-bento-dark flex flex-col reveal">
+                    <!-- Thumbnail Minh họa UI cao cấp -->
+                    <div class="relative h-56 sm:h-64 overflow-hidden bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 p-6 flex items-center justify-center">
+                        <div class="absolute inset-0 bg-tech-grid opacity-40"></div>
+                        <!-- Mockup giao diện AI Copilot -->
+                        <div class="relative z-10 w-full max-w-sm rounded-2xl bg-slate-900/90 border border-brand-500/40 p-4 shadow-2xl transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-mono text-brand-400 font-bold">KHUYENAI COPILOT</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-400">+320% ROI</span>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="h-2.5 w-3/4 rounded-full bg-slate-700"></div>
+                                <div class="h-2.5 w-full rounded-full bg-brand-500/40"></div>
+                                <div class="grid grid-cols-3 gap-2 pt-2">
+                                    <div class="h-12 rounded-xl bg-slate-800 border border-slate-700 p-2">
+                                        <div class="w-4 h-1.5 bg-brand-500 rounded mb-1"></div>
+                                        <div class="w-8 h-2 bg-slate-600 rounded"></div>
+                                    </div>
+                                    <div class="h-12 rounded-xl bg-slate-800 border border-slate-700 p-2">
+                                        <div class="w-4 h-1.5 bg-sky-400 rounded mb-1"></div>
+                                        <div class="w-10 h-2 bg-slate-600 rounded"></div>
+                                    </div>
+                                    <div class="h-12 rounded-xl bg-brand-500/20 border border-brand-500/40 p-2">
+                                        <div class="w-4 h-1.5 bg-white rounded mb-1"></div>
+                                        <div class="w-7 h-2 bg-brand-300 rounded"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nội dung thẻ dự án -->
+                    <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-display font-bold text-xl sm:text-2xl text-ink-primary dark:text-white group-hover:text-brand-500 transition-colors">
+                                    KhuyenAI Enterprise Copilot
+                                </h3>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                                Nền tảng trợ lý AI nội bộ giúp doanh nghiệp tự động hóa 80% quy trình phân tích dữ liệu, chăm sóc khách hàng và tạo báo cáo thời gian thực.
+                            </p>
+                            <!-- Tags công nghệ -->
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-brand-500/10 text-brand-600 dark:text-brand-400">AI / LLM</span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">React</span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Tailwind CSS</span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Node.js</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">SaaS & Trí tuệ nhân tạo</span>
+                            <button type="button" data-project="0" class="open-project-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-brand-500 dark:hover:bg-brand-500 text-white text-sm font-semibold transition-colors">
+                                <span>Xem chi tiết</span>
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- DỰ ÁN 2 -->
+                <article class="bento-card group rounded-3xl overflow-hidden bg-surface-lightCard dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-800 shadow-bento-light dark:shadow-bento-dark flex flex-col reveal">
+                    <!-- Thumbnail Minh họa UI Fintech -->
+                    <div class="relative h-56 sm:h-64 overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-6 flex items-center justify-center">
+                        <div class="absolute inset-0 bg-tech-grid opacity-40"></div>
+                        <div class="relative z-10 w-full max-w-sm rounded-2xl bg-slate-900/90 border border-indigo-400/40 p-4 shadow-2xl transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-mono text-indigo-300 font-bold">NOVAFLOW FINTECH</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] bg-brand-500/20 text-brand-300">+48% Conversion</span>
+                            </div>
+                            <!-- Biểu đồ tăng trưởng tối giản -->
+                            <div class="flex items-end gap-2 h-20 pt-2 px-2">
+                                <div class="w-1/6 bg-slate-700 rounded-t-md h-1/3"></div>
+                                <div class="w-1/6 bg-slate-700 rounded-t-md h-1/2"></div>
+                                <div class="w-1/6 bg-brand-500/60 rounded-t-md h-2/3"></div>
+                                <div class="w-1/6 bg-brand-500/80 rounded-t-md h-3/4"></div>
+                                <div class="w-1/6 bg-brand-500 rounded-t-md h-5/6"></div>
+                                <div class="w-1/6 bg-sky-400 rounded-t-md h-full shadow-lg shadow-sky-400/30"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+                        <div class="space-y-3">
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-ink-primary dark:text-white group-hover:text-brand-500 transition-colors">
+                                NovaFlow — Hệ Sinh Thái Quản Trị Tài Chính Tinh Gọn
+                            </h3>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                                Tái thiết kế toàn diện trải nghiệm Dashboard tài chính cho doanh nghiệp SME, rút ngắn 65% thời gian thao tác kế toán và quản lý dòng tiền.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-brand-500/10 text-brand-600 dark:text-brand-400">UI/UX Design</span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Design System</span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Next.js</span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">TypeScript</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Fintech & Product Design</span>
+                            <button type="button" data-project="1" class="open-project-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-brand-500 dark:hover:bg-brand-500 text-white text-sm font-semibold transition-colors">
+                                <span>Xem chi tiết</span>
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- DỰ ÁN 3 -->
+                <article class="bento-card group rounded-3xl overflow-hidden bg-surface-lightCard dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-800 shadow-bento-light dark:shadow-bento-dark flex flex-col reveal">
+                    <!-- Thumbnail Minh họa UI E-Commerce -->
+                    <div class="relative h-56 sm:h-64 overflow-hidden bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 p-6 flex items-center justify-center">
+                        <div class="absolute inset-0 bg-tech-grid opacity-40"></div>
+                        <div class="relative z-10 w-full max-w-sm rounded-2xl bg-slate-900/90 border border-sky-400/40 p-4 shadow-2xl transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-mono text-sky-400 font-bold">VELOCE COMMERCE</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-400">0.4s Load</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="rounded-xl bg-slate-800/90 p-3 border border-slate-700">
+                                    <div class="w-full h-10 rounded-lg bg-gradient-to-r from-brand-500/30 to-sky-400/30 mb-2"></div>
+                                    <div class="h-2 w-2/3 bg-slate-500 rounded"></div>
+                                </div>
+                                <div class="rounded-xl bg-slate-800/90 p-3 border border-slate-700">
+                                    <div class="w-full h-10 rounded-lg bg-gradient-to-r from-indigo-500/30 to-brand-500/30 mb-2"></div>
+                                    <div class="h-2 w-3/4 bg-slate-500 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+                        <div class="space-y-3">
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-ink-primary dark:text-white group-hover:text-brand-500 transition-colors">
+                                Veloce — Nền Tảng Thương Mại Điện Tử Siêu Tốc
+                            </h3>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                                Kiến trúc Headless E-commerce kết hợp gợi ý sản phẩm cá nhân hóa bằng AI, đạt điểm hiệu suất 100/100 Google Lighthouse và tăng 2.4x tỷ lệ thanh toán.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-brand-500/10 text-brand-600 dark:text-brand-400">Performance</span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Vue / Nuxt</span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">AI Recommender</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">E-Commerce & Web App</span>
+                            <button type="button" data-project="2" class="open-project-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-brand-500 dark:hover:bg-brand-500 text-white text-sm font-semibold transition-colors">
+                                <span>Xem chi tiết</span>
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- DỰ ÁN 4 -->
+                <article class="bento-card group rounded-3xl overflow-hidden bg-surface-lightCard dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-800 shadow-bento-light dark:shadow-bento-dark flex flex-col reveal">
+                    <!-- Thumbnail Minh họa UI Tech Hub -->
+                    <div class="relative h-56 sm:h-64 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 p-6 flex items-center justify-center">
+                        <div class="absolute inset-0 bg-tech-grid opacity-40"></div>
+                        <div class="relative z-10 w-full max-w-sm rounded-2xl bg-slate-900/90 border border-brand-500/40 p-4 shadow-2xl transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-mono text-brand-400 font-bold">SPARKTECH LAB</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] bg-brand-500/20 text-brand-300">50K+ Users</span>
+                            </div>
+                            <div class="space-y-2.5">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-lg bg-brand-500/30 flex items-center justify-center text-brand-400 text-xs font-bold">01</span>
+                                    <div class="h-2.5 w-4/5 bg-slate-700 rounded-full"></div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-lg bg-sky-500/30 flex items-center justify-center text-sky-400 text-xs font-bold">02</span>
+                                    <div class="h-2.5 w-3/5 bg-slate-700 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+                        <div class="space-y-3">
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-ink-primary dark:text-white group-hover:text-brand-500 transition-colors">
+                                SparkTech Lab — Cộng Đồng Khám Phá Tính Năng Công Nghệ
+                            </h3>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                                Cổng thông tin tương tác trực quan giúp hàng chục nghìn người dùng trải nghiệm các công cụ AI mới nhất chỉ với một cú nhấp chuột, không cần cài đặt.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-brand-500/10 text-brand-600 dark:text-brand-400">Interactive Web</span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Tailwind CSS</span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Python FastAPI</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Community & Tech Education</span>
+                            <button type="button" data-project="3" class="open-project-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-brand-500 dark:hover:bg-brand-500 text-white text-sm font-semibold transition-colors">
+                                <span>Xem chi tiết</span>
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 5: DỊCH VỤ / KỸ NĂNG CỐT LÕI (SERVICES & CORE STRENGTHS)
+        ====================================================================== -->
+        <section id="services" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12 reveal">
+                <span class="inline-block text-xs font-mono font-bold uppercase tracking-widest text-brand-500 mb-3">
+                    03 // DỊCH VỤ & THẾ MẠNH CỐT LÕI
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-ink-primary dark:text-white tracking-tight">
+                    Năng lực toàn diện từ <span class="text-brand-500">ý tưởng đến tăng trưởng</span>.
+                </h2>
+            </div>
+
+            <!-- Bento Grid 4 Thế mạnh cốt lõi -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Thế mạnh 1 -->
+                <div class="bento-card rounded-3xl p-7 bg-surface-lightCard dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-800 shadow-bento-light dark:shadow-bento-dark flex flex-col justify-between reveal">
+                    <div class="space-y-4">
+                        <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-ink-primary dark:text-white">
+                            Thiết Kế UI/UX Tinh Gọn
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Xây dựng giao diện hiện đại, trực quan theo chuẩn Bento Grid & Design System, tập trung vào hành vi người dùng để tối đa hóa tỷ lệ chuyển đổi.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 dark:border-slate-800 text-xs font-mono text-brand-500 font-semibold">
+                        Figma • Prototyping • Design System
+                    </div>
+                </div>
+
+                <!-- Thế mạnh 2 -->
+                <div class="bento-card rounded-3xl p-7 bg-surface-lightCard dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-800 shadow-bento-light dark:shadow-bento-dark flex flex-col justify-between reveal">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-ink-primary dark:text-white">
+                            Phát Triển Web & App Tốc Độ Cao
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Lập trình Frontend & Full-Stack chuẩn sạch, tương thích hoàn hảo mọi thiết bị, tốc độ phản hồi tức thì và bảo mật cấp doanh nghiệp.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 dark:border-slate-800 text-xs font-mono text-brand-500 font-semibold">
+                        HTML5 • React • Next.js • Tailwind
+                    </div>
+                </div>
+
+                <!-- Thế mạnh 3 -->
+                <div class="bento-card rounded-3xl p-7 bg-surface-lightCard dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-800 shadow-bento-light dark:shadow-bento-dark flex flex-col justify-between reveal">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-ink-primary dark:text-white">
+                            Tích Hợp Giải Pháp AI Thông Minh
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Đưa sức mạnh LLM, Chatbot AI và tự động hóa thông minh vào sản phẩm thực tế, giúp doanh nghiệp tiết kiệm hàng trăm giờ vận hành mỗi tháng.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 dark:border-slate-800 text-xs font-mono text-brand-500 font-semibold">
+                        LLM APIs • AI Agents • Automation
+                    </div>
+                </div>
+
+                <!-- Thế mạnh 4 -->
+                <div class="bento-card rounded-3xl p-7 bg-surface-lightCard dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-800 shadow-bento-light dark:shadow-bento-dark flex flex-col justify-between reveal">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-ink-primary dark:text-white">
+                            Tối Ưu Hiệu Suất & Tăng Trưởng
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Tối ưu Core Web Vitals, SEO kỹ thuật và phễu trải nghiệm khách hàng (CRO) để biến website thành cỗ máy tăng trưởng tự động 24/7.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 dark:border-slate-800 text-xs font-mono text-brand-500 font-semibold">
+                        Technical SEO • CRO • Analytics
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 6: ĐÁNH GIÁ TỪ KHÁCH HÀNG (TESTIMONIALS)
+        ====================================================================== -->
+        <section id="testimonials" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12 reveal">
+                <span class="inline-block text-xs font-mono font-bold uppercase tracking-widest text-brand-500 mb-3">
+                    04 // ĐÁNH GIÁ TỪ ĐỐI TÁC
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-ink-primary dark:text-white tracking-tight">
+                    Được tin tưởng bởi các <span class="text-brand-500">nhà sáng lập tiên phong</span>.
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                
+                <!-- Nhận xét 1 -->
+                <article class="bento-card rounded-3xl p-7 sm:p-8 bg-surface-lightCard dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-800 shadow-bento-light dark:shadow-bento-dark flex flex-col justify-between reveal">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-1 text-amber-400">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed italic">
+                            "Nguyễn Đình Khuyên thực sự xứng đáng với danh hiệu IT mạnh nhất thế giới. Chỉ trong 3 tuần, KhuyenAI đã biến ý tưởng phức tạp của chúng tôi thành một sản phẩm SaaS tinh gọn, mượt mà và tăng 45% tỷ lệ đăng ký dùng thử."
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800 flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-full bg-gradient-to-br from-brand-500 to-indigo-600 text-white font-display font-bold flex items-center justify-center text-sm">
+                            TM
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-sm text-ink-primary dark:text-white">Trần Minh Quân</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">CEO & Founder, NovaFlow Tech</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Nhận xét 2 -->
+                <article class="bento-card rounded-3xl p-7 sm:p-8 bg-surface-lightCard dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-800 shadow-bento-light dark:shadow-bento-dark flex flex-col justify-between reveal">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-1 text-amber-400">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed italic">
+                            "Điều tôi ấn tượng nhất ở KhuyenAI là tư duy lấy tăng trưởng doanh nghiệp làm trung tâm. Giao diện không chỉ đẹp chuẩn quốc tế mà còn giúp đội ngũ của chúng tôi tiết kiệm hàng chục giờ mỗi tuần nhờ tích hợp AI."
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800 flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-full bg-gradient-to-br from-sky-500 to-brand-600 text-white font-display font-bold flex items-center justify-center text-sm">
+                            LH
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-sm text-ink-primary dark:text-white">Lê Hoàng Mai</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Head of Product, Veloce Commerce</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Nhận xét 3 -->
+                <article class="bento-card rounded-3xl p-7 sm:p-8 bg-surface-lightCard dark:bg-surface-darkCard border border-slate-200/80 dark:border-slate-800 shadow-bento-light dark:shadow-bento-dark flex flex-col justify-between reveal">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-1 text-amber-400">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed italic">
+                            "Làm việc với Khuyên là một trải nghiệm truyền cảm hứng mạnh mẽ. Khả năng giải thích và ứng dụng các tính năng công nghệ mới vào thực tiễn của KhuyenAI đã giúp sản phẩm của chúng tôi vượt xa đối thủ."
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800 flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white font-display font-bold flex items-center justify-center text-sm">
+                            PN
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-sm text-ink-primary dark:text-white">Phạm Ngọc Nam</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">CTO, SparkTech Innovations</p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 7: LIÊN HỆ & CHÂN TRANG (CONTACT & FOOTER)
+        ====================================================================== -->
+        <section id="contact" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-[2.25rem] bg-surface-lightCard dark:bg-surface-darkCard border border-slate-200/90 dark:border-slate-800 shadow-bento-light dark:shadow-bento-dark p-6 sm:p-10 lg:p-14 reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                    
+                    <!-- Cột thông tin liên hệ bên trái (5/12) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="inline-block text-xs font-mono font-bold uppercase tracking-widest text-brand-500">
+                            05 // KẾT NỐI & HỢP TÁC
+                        </span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-ink-primary dark:text-white tracking-tight leading-tight">
+                            Sẵn sàng kiến tạo sản phẩm <span class="text-brand-500">đột phá tiếp theo</span>?
+                        </h2>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Hãy chia sẻ mục tiêu của doanh nghiệp bạn. Tôi sẽ trực tiếp phản hồi trong vòng 24 giờ với giải pháp thiết kế và công nghệ tối ưu nhất.
+                        </p>
+
+                        <!-- Thẻ Email trực tiếp có nút sao chép nhanh -->
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-brand-500/15 text-brand-500 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                    </svg>
+                                </div>
+                                <div class="truncate">
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Email trực tiếp</p>
+                                    <a href="mailto:contact@khuyenai.vn" id="email-text" class="font-mono font-semibold text-sm sm:text-base text-ink-primary dark:text-white hover:text-brand-500 transition-colors">
+                                        contact@khuyenai.vn
+                                    </a>
+                                </div>
+                            </div>
+                            <button id="copy-email-btn" type="button" aria-label="Sao chép địa chỉ email"
+                                class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 hover:border-brand-500 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-500 transition-all shrink-0">
+                                Sao chép
+                            </button>
+                        </div>
+
+                        <!-- Mạng xã hội (LinkedIn, GitHub, Behance, Facebook) -->
+                        <div class="space-y-3 pt-2">
+                            <p class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Kết nối mạng xã hội</p>
+                            <div class="flex items-center gap-3">
+                                <!-- LinkedIn -->
+                                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn KhuyenAI"
+                                    class="w-11 h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:border-brand-500 hover:text-brand-500 hover:-translate-y-1 transition-all">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                                    </svg>
+                                </a>
+                                <!-- GitHub -->
+                                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub KhuyenAI"
+                                    class="w-11 h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:border-brand-500 hover:text-brand-500 hover:-translate-y-1 transition-all">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                                    </svg>
+                                </a>
+                                <!-- Behance -->
+                                <a href="https://behance.net" target="_blank" rel="noopener noreferrer" aria-label="Behance KhuyenAI"
+                                    class="w-11 h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:border-brand-500 hover:text-brand-500 hover:-translate-y-1 transition-all font-display font-bold text-sm">
+                                    Bē
+                                </a>
+                                <!-- Facebook -->
+                                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook KhuyenAI"
+                                    class="w-11 h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:border-brand-500 hover:text-brand-500 hover:-translate-y-1 transition-all">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cột Form liên hệ tương tác bên phải (7/12) -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-ink-primary dark:text-slate-200 mb-2">Họ và tên *</label>
+                                    <input type="text" id="name" name="name" required placeholder="Nguyễn Văn A"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 text-ink-primary dark:text-white placeholder-slate-400 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-ink-primary dark:text-slate-200 mb-2">Email công việc *</label>
+                                    <input type="email" id="email" name="email" required placeholder="ban@doanhnghiep.vn"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 text-ink-primary dark:text-white placeholder-slate-400 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-ink-primary dark:text-slate-200 mb-2">Lời nhắn / Mô tả dự án *</label>
+                                <textarea id="message" name="message" rows="4" required placeholder="Tôi muốn thiết kế lại sản phẩm số / tích hợp AI để tối ưu tăng trưởng..."
+                                    class="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 text-ink-primary dark:text-white placeholder-slate-400 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all resize-none"></textarea>
+                            </div>
+
+                            <!-- Thông báo trạng thái Form (Thay thế hoàn toàn alert) -->
+                            <div id="form-feedback" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+
+                            <button type="submit" id="submit-btn"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-brand-500 hover:bg-brand-600 active:scale-[0.98] text-white font-semibold text-base shadow-lg shadow-brand-500/25 transition-all duration-200">
+                                <span>Gửi lời nhắn cho KhuyenAI</span>
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Chân trang (Footer) -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-8 sm:py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <span class="font-display font-extrabold text-base text-ink-primary dark:text-white">
+                    Khuyen<span class="text-brand-500">AI</span>
+                </span>
+                <span>•</span>
+                <span>Nguyễn Đình Khuyên</span>
+            </div>
+            <p class="text-center sm:text-right">
+                © 2026 <strong class="text-ink-primary dark:text-slate-200">KhuyenAI</strong>. Thiết kế tinh gọn & Lan tỏa sức mạnh công nghệ.
+            </p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL XEM CHI TIẾT DỰ ÁN (INTERACTIVE PROJECT MODAL)
+    ====================================================================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <!-- Nền mờ -->
+        <div id="modal-backdrop" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm modal-backdrop opacity-0"></div>
+        
+        <!-- Hộp nội dung Modal -->
+        <div id="modal-panel" class="relative z-10 w-full max-w-2xl rounded-3xl bg-surface-lightCard dark:bg-surface-darkCard border border-slate-200 dark:border-slate-700 p-6 sm:p-8 shadow-2xl modal-panel opacity-0 scale-95">
+            <div class="flex items-start justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
+                <div>
+                    <span id="modal-category" class="inline-block text-xs font-mono font-bold uppercase tracking-wider text-brand-500 mb-1">Category</span>
+                    <h3 id="modal-title" class="font-display font-extrabold text-2xl sm:text-3xl text-ink-primary dark:text-white">Tên dự án</h3>
+                </div>
+                <button id="close-modal-btn" type="button" aria-label="Đóng cửa sổ chi tiết"
+                    class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-brand-500 transition-colors">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="py-6 space-y-5">
+                <div>
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Bài toán & Giải pháp tinh gọn</h4>
+                    <p id="modal-description" class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base"></p>
+                </div>
+
+                <!-- Kết quả tăng trưởng nổi bật -->
+                <div class="p-4 rounded-2xl bg-brand-500/10 border border-brand-500/20">
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-bold mb-1">Kết quả tăng trưởng thực tế</h4>
+                    <p id="modal-impact" class="font-display font-bold text-base sm:text-lg text-ink-primary dark:text-white"></p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2.5">Công nghệ & Kỹ năng triển khai</h4>
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <div class="pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-end gap-3">
+                <button id="close-modal-footer-btn" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:border-brand-500 transition-colors">
+                    Đóng lại
+                </button>
+                <a href="#contact" id="modal-cta-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold shadow-lg shadow-brand-500/25 transition-all">
+                    <span>Xây dựng dự án tương tự</span>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         VANILLA JAVASCRIPT: THEME SWITCHER, MODAL, FORM & SCROLL ANIMATIONS
+    ====================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* 1. QUẢN LÝ DARK / LIGHT MODE (Mặc định Dark Mode #0F172A sang trọng) */
+            const htmlEl = document.documentElement;
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            
+            // Kiểm tra tùy chọn đã lưu của người dùng (mặc định là 'dark')
+            const savedTheme = localStorage.getItem('khuyenai-theme');
+            if (savedTheme === 'light') {
+                htmlEl.classList.remove('dark');
+            } else {
+                htmlEl.classList.add('dark');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                htmlEl.classList.toggle('dark');
+                const isDark = htmlEl.classList.contains('dark');
+                localStorage.setItem('khuyenai-theme', isDark ? 'dark' : 'light');
+            });
+
+            /* 2. MENU MOBILE RESPONSIVE */
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-open-icon');
+            const closeIcon = document.getElementById('menu-close-icon');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function toggleMobileMenu(forceClose = false) {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (forceClose || !isHidden) {
+                    mobileMenu.classList.add('hidden');
+                    openIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                } else {
+                    mobileMenu.classList.remove('hidden');
+                    openIcon.classList.add('hidden');
+                    closeIcon.classList.remove('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                }
+            }
+
+            mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => toggleMobileMenu(true));
+            });
+
+            /* 3. DỮ LIỆU & MODAL CHI TIẾT DỰ ÁN */
+            const projectsData = [
+                {
+                    category: "SaaS & Trí tuệ nhân tạo",
+                    title: "KhuyenAI Enterprise Copilot",
+                    description: "Doanh nghiệp gặp khó khăn khi nhân sự mất hàng giờ mỗi ngày để tổng hợp dữ liệu từ nhiều hệ thống rời rạc. KhuyenAI đã thiết kế giao diện hội thoại tối giản kết hợp kiến trúc RAG (Retrieval-Augmented Generation) cho phép truy vấn dữ liệu nội bộ tức thì với độ chính xác cao.",
+                    impact: "Tăng 320% hiệu suất xử lý thông tin nội bộ & giảm 70% chi phí vận hành chăm sóc khách hàng.",
+                    tags: ["AI / LLM", "React", "Tailwind CSS", "Node.js", "Vector Database", "Lean UX"]
+                },
+                {
+                    category: "Fintech & Product Design",
+                    title: "NovaFlow — Quản Trị Tài Chính Tinh Gọn",
+                    description: "Thay thế bảng tính phức tạp bằng hệ thống Bento Dashboard trực quan. Mọi chỉ số dòng tiền, công nợ và dự báo tăng trưởng đều hiển thị rõ ràng trên một màn hình duy nhất, giúp nhà sáng lập ra quyết định trong vài giây.",
+                    impact: "Tăng 48% tỷ lệ chuyển đổi người dùng trả phí & rút ngắn 65% thời gian thao tác kế toán.",
+                    tags: ["UI/UX Design", "Design System", "Next.js", "TypeScript", "Data Visualization"]
+                },
+                {
+                    category: "E-Commerce & Web App",
+                    title: "Veloce — Thương Mại Điện Tử Siêu Tốc",
+                    description: "Tối ưu hóa toàn bộ hành trình mua sắm từ trang chủ đến bước thanh toán một chạm (One-Click Checkout). Tích hợp thuật toán gợi ý sản phẩm theo hành vi thời gian thực.",
+                    impact: "Đạt 100/100 điểm hiệu suất Lighthouse, tốc độ tải trang dưới 0.4 giây và tăng 2.4x doanh thu trên thiết bị di động.",
+                    tags: ["Performance Optimization", "Vue / Nuxt", "AI Recommender", "Tailwind CSS"]
+                },
+                {
+                    category: "Community & Tech Education",
+                    title: "SparkTech Lab — Khám Phá Công Nghệ AI",
+                    description: "Xây dựng không gian trải nghiệm tương tác giúp người dùng phổ thông dễ dàng tiếp cận và ứng dụng các mô hình AI tạo sinh vào công việc hằng ngày mà không cần kiến thức lập trình.",
+                    impact: "Thu hút hơn 50,000 người dùng hoạt động hằng tháng với tỷ lệ quay lại đạt 74%.",
+                    tags: ["Interactive Web", "Tailwind CSS", "Python FastAPI", "Product Strategy"]
+                }
+            ];
+
+            const modal = document.getElementById('project-modal');
+            const modalBackdrop = document.getElementById('modal-backdrop');
+            const modalPanel = document.getElementById('modal-panel');
+            const openProjectBtns = document.querySelectorAll('.open-project-btn');
+            const closeModalBtns = [
+                document.getElementById('close-modal-btn'),
+                document.getElementById('close-modal-footer-btn'),
+                document.getElementById('modal-cta-btn'),
+                modalBackdrop
+            ];
+
+            function openProjectModal(index) {
+                const project = projectsData[index];
+                if (!project) return;
+
+                document.getElementById('modal-category').textContent = project.category;
+                document.getElementById('modal-title').textContent = project.title;
+                document.getElementById('modal-description').textContent = project.description;
+                document.getElementById('modal-impact').textContent = project.impact;
+
+                const tagsContainer = document.getElementById('modal-tags');
+                tagsContainer.innerHTML = project.tags.map(tag => 
+                    `<span class="px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700">${tag}</span>`
+                ).join('');
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+
+                requestAnimationFrame(() => {
+                    modalBackdrop.classList.remove('opacity-0');
+                    modalPanel.classList.remove('opacity-0', 'scale-95');
+                    modalPanel.classList.add('opacity-100', 'scale-100');
+                });
+            }
+
+            function closeProjectModal() {
+                modalBackdrop.classList.add('opacity-0');
+                modalPanel.classList.remove('opacity-100', 'scale-100');
+                modalPanel.classList.add('opacity-0', 'scale-95');
+
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    document.body.style.overflow = '';
+                }, 250);
+            }
+
+            openProjectBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = parseInt(btn.getAttribute('data-project'), 10);
+                    openProjectModal(idx);
+                });
+            });
+
+            closeModalBtns.forEach(el => {
+                el.addEventListener('click', closeProjectModal);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeProjectModal();
+                }
+            });
+
+            /* 4. SAO CHÉP EMAIL NHANH (SỬ DỤNG EXEC-COMMAND ĐỂ TƯƠNG THÍCH IFRAME) */
+            const copyEmailBtn = document.getElementById('copy-email-btn');
+            copyEmailBtn.addEventListener('click', () => {
+                const emailText = 'contact@khuyenai.vn';
+                const tempInput = document.createElement('textarea');
+                tempInput.value = emailText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    const originalLabel = copyEmailBtn.textContent;
+                    copyEmailBtn.textContent = 'Đã chép ✓';
+                    copyEmailBtn.classList.add('text-brand-500', 'border-brand-500');
+                    setTimeout(() => {
+                        copyEmailBtn.textContent = originalLabel;
+                        copyEmailBtn.classList.remove('text-brand-500', 'border-brand-500');
+                    }, 2200);
+                } catch (err) {
+                    console.error('Không thể sao chép:', err);
+                } finally {
+                    document.body.removeChild(tempInput);
+                }
+            });
+
+            /* 5. XỬ LÝ FORM LIÊN HỆ TRỰC QUAN */
+            const contactForm = document.getElementById('contact-form');
+            const formFeedback = document.getElementById('form-feedback');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                formFeedback.classList.remove('hidden', 'bg-rose-500/10', 'text-rose-500', 'border-rose-500/30', 'bg-emerald-500/10', 'text-emerald-600', 'dark:text-emerald-400', 'border-emerald-500/30');
+
+                if (!name || !email || !message || !email.includes('@')) {
+                    formFeedback.textContent = 'Vui lòng điền đầy đủ Họ tên, Email hợp lệ và Lời nhắn của bạn.';
+                    formFeedback.classList.add('bg-rose-500/10', 'text-rose-500', 'border', 'border-rose-500/30');
+                    return;
+                }
+
+                formFeedback.textContent = `Cảm ơn ${name}! Lời nhắn của bạn đã được gửi thành công tới Nguyễn Đình Khuyên (KhuyenAI). Tôi sẽ phản hồi sớm nhất!`;
+                formFeedback.classList.add('bg-emerald-500/10', 'text-emerald-600', 'dark:text-emerald-400', 'border', 'border-emerald-500/30');
+                contactForm.reset();
+            });
+
+            /* 6. HIỆU ỨNG CUỘN TRANG MƯỢT MÀ (INTERSECTION OBSERVER) */
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+        });
+    </script>
+</body>
+</html>
